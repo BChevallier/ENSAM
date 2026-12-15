@@ -15,11 +15,13 @@
       --text: #ffffff;
       --text-secondary: #c3c2b7;
       --muted: #898781;
-      --accent: #42affa;            /* same blue as the fonderie deck */
+      --accent: #b5639f;            /* lighter shade of the Arts et Métiers violet (#762e69, sampled from the OREI TP1 course slides), readable on black */
       --r-background-color: var(--surface);
       --r-main-color: var(--text);
       --r-heading-color: var(--text);
       --r-heading-text-transform: none;
+      --r-link-color: var(--accent);         /* reveal arrows, progress bar and links in the accent too */
+      --r-link-color-hover: var(--accent);
     }
     .reveal-viewport { background: var(--surface); }
 
@@ -91,7 +93,9 @@
     .title-slide .prof { margin: 1.2em 0 0; font-size: 0.6em; color: var(--text-secondary); }
 
     /* Hand-assembly times on one line */
-    .times { font-size: 0.9em; color: var(--text-secondary); }
+    .times-row { display: flex; align-items: center; gap: 2em; }
+    .reveal ul.times { list-style: none; margin: 0; padding: 0 1.2em 0 0; font-size: 0.75em; line-height: 1.35; color: var(--text-secondary); text-align: right; border-right: 2px solid var(--muted); }
+    .times-row p { margin: 0; }
 
     /* Both methods stacked: name, then 3 stations joined by arrows; time at the bottom of each box */
     .methods { display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr; column-gap: 0.3em; row-gap: 0.8em; margin-top: 0.6em; font-size: 0.5em; align-items: stretch; }
@@ -106,7 +110,9 @@
     .pros-cons .pc-head { font-weight: 600; }
     .pros-cons .pc-con { color: var(--text-secondary); border-left: 2px solid var(--accent); padding-left: 0.7em; }
     /* Portrait video, as tall as the slide allows */
-    .reveal video.tp-video { height: 620px; width: auto; max-height: none; }
+    .reveal video.tp-video { height: 620px; width: auto; max-height: none; border-radius: 16px; }
+    /* Section divider titles are h3 (same tag as the next slide's title, so auto-animate can morph them) but h2-sized */
+    .reveal h3.divider-title { font-size: var(--r-heading2-size); }
     .title-slide .date { margin-top: auto; margin-bottom: 0.5em; font-size: 0.5em; color: var(--muted); }
   </style>
 </head>
@@ -132,7 +138,7 @@
 
     <!-- Section 1 divider: its title morphs (auto-animate) into the title of the next slide -->
     <section class="centered" data-auto-animate>
-      <h2 data-id="s1-title">Contexte et objectif</h2>
+      <h3 class="divider-title" data-id="s1-title">Contexte et objectif</h3>
     </section>
 
     <!-- General information: organisation, product, demand and takt time -->
@@ -148,20 +154,25 @@
 
     <!-- Section 2 divider: its title morphs (auto-animate) into the title of the next slide -->
     <section class="centered" data-auto-animate>
-      <h2 data-id="s2-title">Implantation de l'atelier et valeurs mesurées</h2>
+      <h3 class="divider-title" data-id="s2-title">Implantation de l'atelier et valeurs mesurées</h3>
     </section>
 
     <!-- Measured: time for one whole piece by hand, one operator; mean = cycle time -->
     <section data-auto-animate>
       <h3 data-id="s2-title">Implantation de l'atelier et valeurs mesurées</h3>
       <p class="fragment">Une pièce entière à la main, 1 opérateur :</p>
-      <p class="times fragment">38 s &middot; 54 s &middot; 45 s &middot; 59 s &middot; 62 s &middot; 43 s</p>
-      <p class="fragment">&rarr; temps de cycle moyen de <span class="accent">50 s</span></p>
+      <div class="times-row">
+        <ul class="times fragment">
+          <li>38 s</li><li>54 s</li><li>45 s</li><li>59 s</li><li>62 s</li><li>43 s</li>
+        </ul>
+        <p class="fragment">&rarr; temps de cycle moyen de <span class="accent">50 s</span> <span class="sad" title="temps de cycle &gt; takt time (45 s)">&#x1F641;</span></p>
+      </div>
     </section>
 
+    <!-- Méthode 2 transfer times are estimates (not measured) -->
     <!-- Méthode 1 and Méthode 2 stacked: one row of 3 stations each, transfer times on the arrows (HTML grid, no image) -->
     <section>
-      <h3>Méthodes 1 et 2</h3>
+      <h3>Méthodes</h3>
       <div class="methods">
         <div class="method-name fragment" data-fragment-index="0">Méthode 1</div>
         <div class="station fragment" data-fragment-index="0"><span class="station-name">Poste 1</span>Prendre tous les composants, fixer rapidement les premières vis et les plaques<span class="station-time">35 s</span></div>
@@ -172,9 +183,9 @@
 
         <div class="method-name fragment" data-fragment-index="3">Méthode 2</div>
         <div class="station fragment" data-fragment-index="3"><span class="station-name">Poste 1</span>Prendre tous les composants, boulon<span class="station-time">42 s</span></div>
-        <div class="arrow fragment" data-fragment-index="4">&rarr;</div>
+        <div class="arrow fragment" data-fragment-index="4">&rarr;<span class="transfer">+3 s</span></div>
         <div class="station fragment" data-fragment-index="4"><span class="station-name">Poste 2</span>Fixer les vis et les plaques<span class="station-time">34 s</span></div>
-        <div class="arrow fragment" data-fragment-index="5">&rarr;</div>
+        <div class="arrow fragment" data-fragment-index="5">&rarr;<span class="transfer">+2 s</span></div>
         <div class="station fragment" data-fragment-index="5"><span class="station-name">Poste 3</span>Fixer les vis et les plaques<span class="station-time">37 s</span></div>
       </div>
     </section>
@@ -186,42 +197,30 @@
 
     <!-- Section 3 divider: its title morphs (auto-animate) into the title of the next slide -->
     <section class="centered" data-auto-animate>
-      <h2 data-id="s3-title">Comparaison et améliorations possibles</h2>
+      <h3 class="divider-title" data-id="s3-title">Comparaison et améliorations possibles</h3>
     </section>
 
-    <!-- Last content slide: proposed improvements, each with its cost ("mais") next to it -->
+    <!-- Last content slide: proposed improvements (the measure only), each with its cost ("mais") next to it; "Mais" header appears with the first cost -->
     <section data-auto-animate>
       <h3 data-id="s3-title">Comparaison et améliorations possibles</h3>
       <div class="pros-cons">
-        <div class="pc-head"></div><div class="pc-head accent">Mais</div>
-        <div class="fragment" data-fragment-index="0">Rajouter un poste pour diminuer le temps de cycle</div>
+        <div class="pc-head"></div><div class="pc-head accent fragment" data-fragment-index="1">Mais</div>
+        <div class="fragment" data-fragment-index="0">Rajouter un poste</div>
         <div class="fragment pc-con" data-fragment-index="1">Coût d'un employé en plus</div>
-        <div class="fragment" data-fragment-index="2">Tester la vitesse des employés sur 1 étape pour optimiser (former des employés qualifiés)</div>
+        <div class="fragment" data-fragment-index="2">Tester la vitesse des employés sur 1 étape</div>
         <div class="fragment pc-con" data-fragment-index="3">Coût de la main-d'œuvre plus élevé</div>
-        <div class="fragment" data-fragment-index="4">Investir dans du matériel : visseuse (outil électrique)</div>
+        <div class="fragment" data-fragment-index="4">Investir dans du matériel : visseuse</div>
         <div class="fragment pc-con" data-fragment-index="5">Coût de chaque pièce qui augmente &rarr; question de la taille de la série et du nombre de pièces</div>
         <div class="fragment" data-fragment-index="6">Automatiser l'assemblage</div>
-        <div></div>
-        <div class="fragment" data-fragment-index="7">Rapprocher les postes</div>
-        <div></div>
+        <div class="fragment pc-con" data-fragment-index="7">Que pour de grandes séries</div>
+        <div class="fragment" data-fragment-index="8">Rapprocher les postes</div>
+        <div class="fragment pc-con" data-fragment-index="9">Que des gains minimes</div>
       </div>
     </section>
 
-    <!-- ===== FIXED: Sources, with Images directly below (vertical stack). Always last. ===== -->
-    <section>
-      <section>
-        <h3>Sources</h3>
-        <ul class="refs">
-          <li>Sujet du TP : OREI TP1, « Comprendre l'organisation des systèmes de production » <span class="ref-title">Arts et Métiers</span></li>
-          <li>Temps mesurés pendant le TP <span class="ref-title">relevés du groupe</span></li>
-        </ul>
-      </section>
-      <section>
-        <h3>Images</h3>
-        <ul class="refs">
-          <li><a href="media/assemblage.mp4" target="_blank" rel="noopener">Vidéo de l'assemblage</a> <span class="ref-title">filmée par le groupe pendant le TP</span></li>
-        </ul>
-      </section>
+    <!-- Closing slide (replaces the Sources and Images stack, at the user's request) -->
+    <section class="centered">
+      <h2>Des questions ?</h2>
     </section>
 
   </div>
