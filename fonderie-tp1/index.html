@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REPI - Fonderie, TP 1</title>
+  <meta name="author" content="Bastien Chevallier">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/black.css">
+  <style>
+    :root {
+      --surface: #000000;
+      --text: #ffffff;
+      --text-secondary: #c3c2b7;
+      --muted: #898781;
+      --accent: #42affa; /* reveal.js black-theme link blue */
+      --r-background-color: var(--surface);
+      --r-main-color: var(--text);
+      --r-heading-color: var(--text);
+      --r-heading-text-transform: none;
+    }
+    .reveal-viewport { background: var(--surface); }
+    .reveal .slides { text-align: left; }
+
+    /* Title slide: title block at the top, names below, date pinned to the bottom. */
+    .reveal .slides section.title-slide { height: 100%; display: flex !important; flex-direction: column; }
+    .title-slide h1 { font-size: 2.2em; margin: 1.2em 0 0; }
+    .title-slide h2 { font-size: 1.3em; margin: 0.2em 0 0; color: var(--accent); }
+    .title-slide .spacer { height: 1.2em; }
+    .title-slide ul.names { list-style: none; margin: 0; padding: 0; columns: 2; font-size: 0.7em; color: var(--text-secondary); }
+    .title-slide ul.names li { margin: 0 0 0.3em; break-inside: avoid; }
+    .reveal .slides section > h2:first-child,
+    .reveal .slides section > h3:first-child { margin: 0.6em 0 0.5em; }
+    .reveal .slides section.centered { height: 100%; display: flex !important; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .reveal ul { display: block; margin-left: 1em; }
+
+    /* Tables: small trio side by side, big single table */
+    .reveal table { margin: 0; font-size: 0.6em; border-collapse: separate; border-spacing: 0; border: none;
+      /* square corner brackets only, no full edge */
+      --c: rgba(255,255,255,0.7); --L: 0.9em; --T: 2px;
+      background-image: linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)),
+        linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)),
+        linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c)),
+        linear-gradient(var(--c),var(--c)), linear-gradient(var(--c),var(--c));
+      background-repeat: no-repeat;
+      background-size: var(--L) var(--T), var(--T) var(--L), var(--L) var(--T), var(--T) var(--L),
+        var(--L) var(--T), var(--T) var(--L), var(--L) var(--T), var(--T) var(--L);
+      background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%; }
+    /* Separators only under row 1, 7 and 9 (header = row 1) */
+    .reveal table th, .reveal table td { padding: 0.25em 0.8em; border-bottom: none; }
+    .reveal table th { border-bottom: 1px solid rgba(255,255,255,0.25); }
+    .reveal table tr.sep td { border-bottom: 1px solid rgba(255,255,255,0.25); }
+    .reveal table th { color: var(--accent); text-align: left; line-height: 1.3; }
+    .reveal table th .katex { font-size: 1em; line-height: 1; }
+    .tables-row { display: flex; gap: 1.2em; align-items: flex-start; }
+    .tables-row > div { flex: 1; }
+    .tables-row h4 { font-size: 0.8em; margin: 0 0 0.5em; }
+    .tables-row table { font-size: 0.4em; width: 100%; }
+    .big-table table { font-size: 0.9em; width: 100%; }
+    /* r-stack inside a centred slide would shrink to its content; keep it full width so
+       stacked figures get the same size as single ones */
+    .reveal .r-stack { width: 100%; justify-items: center; }
+    .reveal .r-stack img { width: 905px; max-width: none; max-height: none; margin: 0; }
+    .empty-table td, .empty-table th { height: 1.6em; width: 22%; }
+    .empty-table th:first-child, .empty-table td:first-child { width: 34%; white-space: nowrap; }
+    .empty-table th, .empty-table td { white-space: nowrap; }
+    .empty-table th:not(:first-child), .empty-table td:not(:first-child) { text-align: center; }
+    /* vertical divider between column 1 and 2 */
+    .empty-table th:first-child, .empty-table td:first-child { border-right: 1px solid rgba(255,255,255,0.25); }
+    /* tall (portrait) photos must stay inside the 700px slide; landscape plots are unaffected */
+    .reveal figure img { max-height: 660px; }
+    .reveal a.table-link { display: block; color: inherit; text-decoration: none; }
+    .reveal a.table-link:hover table { filter: brightness(1.25); }
+    .title-slide .date { margin-top: auto; margin-bottom: 0.5em; font-size: 0.5em; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1. Title slide (formal seminar setting): seminar, TP, names, date footer -->
+    <section class="title-slide">
+      <h1>REPI - Fonderie</h1>
+      <h2>TP 1</h2>
+      <div class="spacer"></div>
+      <ul class="names">
+        <li>Adémar BOUCHET</li>
+        <li>Antoine BEAUMERT</li>
+        <li>Bastien CHEVALLIER</li>
+        <li>Grégory CHOUEIRI</li>
+        <li>Samuel BENOIT</li>
+        <li>Sarah BENDAHHOU</li>
+        <li>Vincent DEIS</li>
+        <li>Yacine CHADLI</li>
+      </ul>
+      <p class="date">4 novembre 2026</p>
+    </section>
+
+    <!-- Theoretical curves M, R, P against P_tir (scripts/plot_theory.py); photo of the whiteboard sketch on the slide below -->
+    <section>
+      <section>
+      <h3>Courbes théoriques (approx.)</h3>
+      <figure>
+        <img src="figures/courbes_theoriques_dark.png?v=21" alt="Courbes théoriques en fonction de la pression de tir : la masse M monte vite puis se stabilise ; la résistance R monte, passe par un maximum puis redescend (pointillés : la suite sans chute) ; la perméabilité P chute fortement puis lentement.">
+      </figure>
+      <aside class="notes">
+        <p class="fact">Courbes qualitatives redessinées à partir du schéma au tableau, pas des mesures. M : masse, R : résistance, P : perméabilité, en fonction de la pression de tir P_tir.</p>
+        <p>[...]</p>
+      </aside>
+      </section>
+      <section class="centered">
+        <figure>
+          <img src="figures/courbes_schema_tableau.jpg" alt="Photo d'un écran blanc sur lequel est dessiné le schéma : trois courbes M (bleue), R (rouge, avec une partie en pointillés) et P (verte) en fonction de P_tir.">
+        </figure>
+        <aside class="notes"><p>[...]</p></aside>
+      </section>
+    </section>
+
+    <!-- Valeur expérimentale: divider that morphs into the overview title -->
+    <section data-auto-animate class="centered">
+      <h2 data-id="comp-title">Valeur expérimentale</h2>
+    </section>
+
+    <!-- Valeur expérimentale overview: three small tables -->
+    <section data-auto-animate>
+      <h2 data-id="comp-title" style="font-size:1.6em">Valeur expérimentale</h2>
+      <div class="tables-row">
+        <div>
+        <a class="table-link" href="#/tableau-1">
+        <table data-id="tbl-1">
+          <thead><tr><th>Échantillon</th><th>Masse [g]</th></tr></thead>
+          <tbody>
+            <tr><td>BFSP 1 bar</td><td>135</td></tr>
+            <tr><td>BFSP 2 bar</td><td>140,2</td></tr>
+            <tr><td>BFSP 3 bar</td><td>141,7</td></tr>
+            <tr><td>BFSP 4 bar</td><td>142,2</td></tr>
+            <tr><td>BFSP 5 bar</td><td>142,5</td></tr>
+            <tr class="sep"><td>BFSP 6 bar</td><td>143,3</td></tr>
+            <tr><td>BBox 1</td><td>148,5</td></tr>
+            <tr class="sep"><td>BBox 2</td><td>149</td></tr>
+            <tr><td>BF main 1%</td><td>153,3</td></tr>
+            <tr><td>BF main 2%</td><td>151,5</td></tr>
+          </tbody>
+        </table>
+        </a>
+        </div>
+        <div>
+        <a class="table-link" href="#/tableau-2">
+        <table data-id="tbl-2">
+          <thead><tr><th>Échantillon</th><th>Perméabilité [GF]</th></tr></thead>
+          <tbody>
+            <tr><td>BFSP 1 bar</td><td>310</td></tr>
+            <tr><td>BFSP 2 bar</td><td>237</td></tr>
+            <tr><td>BFSP 3 bar</td><td>228</td></tr>
+            <tr><td>BFSP 4 bar</td><td>201</td></tr>
+            <tr><td>BFSP 5 bar</td><td>205</td></tr>
+            <tr class="sep"><td>BFSP 6 bar</td><td>193</td></tr>
+            <tr><td>BBox 1</td><td>180</td></tr>
+            <tr class="sep"><td>BBox 2</td><td>210</td></tr>
+            <tr><td>BF main 1%</td><td>149,5</td></tr>
+            <tr><td>BF main 2%</td><td>235,5</td></tr>
+          </tbody>
+        </table>
+        </a>
+        </div>
+        <div>
+        <a class="table-link" href="#/tableau-3">
+        <table data-id="tbl-3">
+          <thead><tr><th>Échantillon</th><th>\(F_{max}\) [N]</th></tr></thead>
+          <tbody>
+            <tr><td>BFSP 1 bar</td><td>673</td></tr>
+            <tr><td>BFSP 2 bar</td><td>738</td></tr>
+            <tr><td>BFSP 3 bar</td><td>988</td></tr>
+            <tr><td>BFSP 4 bar</td><td>813</td></tr>
+            <tr><td>BFSP 5 bar</td><td>851</td></tr>
+            <tr class="sep"><td>BFSP 6 bar</td><td>1 161</td></tr>
+            <tr><td>BBox 1</td><td>411</td></tr>
+            <tr class="sep"><td>BBox 2</td><td>431</td></tr>
+            <tr><td>BF main 1%</td><td>1 834</td></tr>
+            <tr><td>BF main 2%</td><td>5 226</td></tr>
+          </tbody>
+        </table>
+        </a>
+        </div>
+      </div>
+      <aside class="notes"><p>[...]</p></aside>
+    </section>
+
+    <!-- Tableau 1: scatterplot of Masse [g] per sample (scripts/plot_scatter.py) -->
+    <section class="centered" id="tableau-1">
+      <figure>
+        <img src="figures/masse_dark.png?v=21" alt="Nuage de points de la masse en grammes par échantillon : BFSP 1 à 6 bar de 135 à 143 g, BBox 1 et 2 vers 149 g, BF main 1 % et 2 % vers 152 g.">
+      </figure>
+      <aside class="notes"><p>[...]</p></aside>
+    </section>
+
+    <!-- Tableau 2: scatterplot (scripts/plot_scatter.py) -->
+    <section class="centered" id="tableau-2">
+      <figure>
+        <img src="figures/permeabilite_dark.png?v=21" alt="Nuage de points de la perméabilité par échantillon : BFSP de 310 à 193, BBox 180 et 210, BF main 149,5 et 235,5.">
+      </figure>
+      <aside class="notes"><p>[...]</p></aside>
+    </section>
+
+    <!-- Tableau 3: scatterplot (scripts/plot_scatter.py) -->
+    <section class="centered" id="tableau-3">
+      <!-- first image fades out when the BFSP-only plot (own y axis) fades in -->
+      <div class="r-stack">
+        <img class="fragment fade-out" data-fragment-index="0" src="figures/cisaillement_dark.png?v=21" alt="Nuage de points de la force maximale en newtons par échantillon : BFSP de 673 à 1161, BBox 411 et 431, BF main 1834 et 5226.">
+        <img class="fragment" data-fragment-index="0" src="figures/cisaillement_bfsp_dark.png?v=21" alt="Même nuage de points, limité à BFSP 1 à 6 bar, avec un axe vertical plus resserré.">
+      </div>
+      <aside class="notes"><p>[...]</p></aside>
+    </section>
+    <!-- Empty 4x5 table (header + 5 rows, 4 columns) to fill in -->
+    <section>
+      <h3>Comparaison</h3>
+      <div class="big-table empty-table">
+        <table>
+          <thead><tr><th>&nbsp;</th><th>BFSP</th><th>BBox</th><th>BF main</th></tr></thead>
+          <tbody>
+            <tr><td>écologie</td><td>−</td><td>++</td><td>−−</td></tr>
+            <tr><td>résistance mécanique</td><td>○</td><td>−−</td><td>++</td></tr>
+            <tr><td>densité</td><td>○</td><td>−</td><td>+</td></tr>
+            <tr><td>grande série</td><td>−−</td><td>++</td><td>−−</td></tr>
+            <tr><td>géométrie complexe</td><td>+</td><td>+</td><td>−−</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="notes"><p>[...]</p></aside>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: [RevealNotes, RevealMath.KaTeX],
+    hash: true,
+    slideNumber: false,
+    center: false,
+    transitionSpeed: "fast",
+  });
+</script>
+</body>
+</html>

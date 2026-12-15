@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OREI - TP 1</title>
+  <meta name="author" content="Bastien Chevallier">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/black.css">
+  <style>
+    /* ===== FIXED: black surface, white text, one accent colour ===== */
+    :root {
+      --surface: #000000;
+      --text: #ffffff;
+      --text-secondary: #c3c2b7;
+      --muted: #898781;
+      --accent: #b5639f;            /* lighter shade of the Arts et Métiers violet (#762e69, sampled from the OREI TP1 course slides), readable on black */
+      --r-background-color: var(--surface);
+      --r-main-color: var(--text);
+      --r-heading-color: var(--text);
+      --r-heading-text-transform: none;
+      --r-link-color: var(--accent);         /* reveal arrows, progress bar and links in the accent too */
+      --r-link-color-hover: var(--accent);
+    }
+    .reveal-viewport { background: var(--surface); }
+
+    /* ===== FIXED: slide titles sit at the same height on every slide =====
+       reveal's vertical centring is off (center: false), so every slide starts
+       at the top, and a slide's first h2/h3 always gets the same margin. */
+    .reveal .slides { text-align: left; }
+    .reveal .slides section > h2:first-child,
+    .reveal .slides section > h3:first-child { margin: 0.6em 0 0.5em; }
+    .reveal ul, .reveal ol { display: block; margin-left: 1em; }
+
+    /* Centred slide: quotes, section dividers, single statements, full figures. */
+    .reveal .slides section.centered {
+      height: 100%;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .reveal blockquote { background: rgba(255, 255, 255, 0.1); width: 85%; }
+    .reveal blockquote .by { display: block; margin-top: 0.8em; font-size: 0.7em; font-style: normal; }
+    .accent { color: var(--accent); }
+
+    /* Figures */
+    .reveal figure { margin: 0; text-align: center; }
+    .reveal figure img, .reveal .r-stack img { max-height: 520px; margin: 0; }
+    .graph-label { font-size: 0.8em; color: var(--text-secondary); text-align: center; margin: 0.3em 0 0; }
+
+    /* "*" aside at the bottom of a slide */
+    .reveal .slides section.with-footnote { height: 100%; display: flex !important; flex-direction: column; }
+    .footnote { margin-top: auto; margin-bottom: 1em; font-size: 0.5em; color: var(--muted); }
+
+    /* Sources, Images (and optional Inspiration) lists */
+    .reveal ul.refs { list-style: none; margin: 0; font-size: 0.6em; }
+    .reveal ul.refs li { margin: 0 0 0.7em; }
+    .reveal ul.refs a { color: var(--text); font-weight: 600; text-decoration: underline;
+      text-decoration-color: var(--accent); text-underline-offset: 0.15em; }
+    .reveal ul.refs a:hover { color: var(--accent); }
+    .ref-title { color: var(--text-secondary); }
+    .ref-why { display: block; color: var(--muted); font-style: italic; }
+    .refs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+
+    /* ===== FIXED: next-slide cue =====
+       A dim grey triangle in the top right corner, shown once the next press
+       changes slide (no fragment left on this one). */
+    :root { --cue: #2e2e2e; --cue-size: 1.6vmin; }
+    .next-slide-cue {
+      position: absolute; top: 0; right: 0; z-index: 30; pointer-events: none;
+      width: 0; height: 0;
+      border-top: var(--cue-size) solid var(--cue);
+      border-left: var(--cue-size) solid transparent;
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .next-slide-cue.on { opacity: 1; }
+    .reveal.overview .next-slide-cue { display: none; }
+    @media print { .next-slide-cue { display: none; } }
+
+    /* ---- deck-specific CSS below this line ---- */
+
+    /* Title slide, same layout as the fonderie deck: title block at the top, names below, date at the bottom. */
+    .reveal .slides section.title-slide { height: 100%; display: flex !important; flex-direction: column; }
+    .title-slide h1 { font-size: 2.2em; margin: 1.2em 0 0; }
+    .title-slide h2 { font-size: 1.3em; margin: 0.2em 0 0; color: var(--accent); }
+    .title-slide .spacer { height: 1.2em; }
+    .title-slide ul.names { list-style: none; margin: 0; padding: 0; font-size: 0.7em; color: var(--text-secondary); }
+    .title-slide ul.names li { margin: 0 0 0.3em; break-inside: avoid; }
+    .title-slide .prof { margin: 1.2em 0 0; font-size: 0.6em; color: var(--text-secondary); }
+
+    /* Hand-assembly times on one line */
+    .times-row { display: flex; align-items: center; gap: 2em; }
+    .reveal ul.times { list-style: none; margin: 0; padding: 0 1.2em 0 0; font-size: 0.75em; line-height: 1.35; color: var(--text-secondary); text-align: right; border-right: 2px solid var(--muted); }
+    .times-row p { margin: 0; }
+
+    /* Both methods stacked: name, then 3 stations joined by arrows; time at the bottom of each box */
+    .methods { display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr; column-gap: 0.3em; row-gap: 0.8em; margin-top: 0.6em; font-size: 0.5em; align-items: stretch; }
+    .method-name { align-self: center; font-weight: 600; padding-right: 0.6em; white-space: nowrap; }
+    .station { display: flex; flex-direction: column; border: 2px solid var(--text-secondary); border-radius: 0.3em; padding: 0.6em 0.7em; text-align: center; line-height: 1.3; }
+    .station-name { color: var(--text-secondary); margin-bottom: 0.4em; }
+    .station-time { margin-top: auto; padding-top: 0.5em; font-size: 1.5em; font-weight: 600; }
+    .methods .arrow { align-self: center; display: flex; flex-direction: column; align-items: center; font-size: 1.6em; color: var(--muted); }
+    .methods .transfer { font-size: 0.5em; }
+    /* Solutions (left) and their costs (right), row by row */
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5em; row-gap: 0.8em; font-size: 0.7em; line-height: 1.3; }
+    .pros-cons .pc-head { font-weight: 600; }
+    .pros-cons .pc-con { color: var(--text-secondary); border-left: 2px solid var(--accent); padding-left: 0.7em; }
+    /* Portrait video, as tall as the slide allows */
+    .reveal video.tp-video { height: 620px; width: auto; max-height: none; border-radius: 16px; }
+    /* Section divider titles are h3 (same tag as the next slide's title, so auto-animate can morph them) but h2-sized */
+    .reveal h3.divider-title { font-size: var(--r-heading2-size); }
+    .title-slide .date { margin-top: auto; margin-bottom: 0.5em; font-size: 0.5em; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- Title slide (asked for instead of the usual fragment opener): course, TP, names, date footer -->
+    <section class="title-slide">
+      <h1>OREI</h1>
+      <h2>TP 1</h2>
+      <div class="spacer"></div>
+      <ul class="names">
+        <li>Bastien CHEVALLIER</li>
+        <li>Adam FOURNIER—DELOUVEE</li>
+        <li>Florian GARNIER</li>
+      </ul>
+      <p class="prof">Enseignante : Jelena PETRONIJEVIC</p>
+      <p class="date">15 décembre 2026</p>
+    </section>
+
+    <!-- ===== The user's slides go here, in the order they ask for them. ===== -->
+
+    <!-- Section 1 divider: its title morphs (auto-animate) into the title of the next slide -->
+    <section class="centered" data-auto-animate>
+      <h3 class="divider-title" data-id="s1-title">Contexte et objectif</h3>
+    </section>
+
+    <!-- General information: organisation, product, demand and takt time -->
+    <section data-auto-animate>
+      <h3 data-id="s1-title">Contexte et objectif</h3>
+      <ul>
+        <li class="fragment">Flow shop, 3 postes</li>
+        <li class="fragment">Assemblage d'un vérin pneumatique</li>
+        <li class="fragment">640 pièces en 8 h &rarr; takt time de <span class="accent">45 s</span></li>
+        <li class="fragment">Ressources : clés Allen</li>
+      </ul>
+    </section>
+
+    <!-- Section 2 divider: its title morphs (auto-animate) into the title of the next slide -->
+    <section class="centered" data-auto-animate>
+      <h3 class="divider-title" data-id="s2-title">Implantation de l'atelier et valeurs mesurées</h3>
+    </section>
+
+    <!-- Measured: time for one whole piece by hand, one operator; mean = cycle time -->
+    <section data-auto-animate>
+      <h3 data-id="s2-title">Implantation de l'atelier et valeurs mesurées</h3>
+      <p class="fragment">Une pièce entière à la main, 1 opérateur :</p>
+      <div class="times-row">
+        <ul class="times fragment">
+          <li>38 s</li><li>54 s</li><li>45 s</li><li>59 s</li><li>62 s</li><li>43 s</li>
+        </ul>
+        <p class="fragment">&rarr; temps de cycle moyen de <span class="accent">50 s</span> <span class="sad" title="temps de cycle &gt; takt time (45 s)">&#x1F641;</span></p>
+      </div>
+    </section>
+
+    <!-- Méthode 2 transfer times are estimates (not measured) -->
+    <!-- Méthode 1 and Méthode 2 stacked: one row of 3 stations each, transfer times on the arrows (HTML grid, no image) -->
+    <section>
+      <h3>Méthodes</h3>
+      <div class="methods">
+        <div class="method-name fragment" data-fragment-index="0">Méthode 1</div>
+        <div class="station fragment" data-fragment-index="0"><span class="station-name">Poste 1</span>Prendre tous les composants, fixer rapidement les premières vis et les plaques<span class="station-time">35 s</span></div>
+        <div class="arrow fragment" data-fragment-index="1">&rarr;<span class="transfer">+3 s</span></div>
+        <div class="station fragment" data-fragment-index="1"><span class="station-name">Poste 2</span>Finir les vis, fixer les nouvelles et les plaques<span class="station-time">26 s</span></div>
+        <div class="arrow fragment" data-fragment-index="2">&rarr;<span class="transfer">+2 s</span></div>
+        <div class="station fragment" data-fragment-index="2"><span class="station-name">Poste 3</span>Finir les vis, mettre le boulon<span class="station-time">53 s</span></div>
+
+        <div class="method-name fragment" data-fragment-index="3">Méthode 2</div>
+        <div class="station fragment" data-fragment-index="3"><span class="station-name">Poste 1</span>Prendre tous les composants, boulon<span class="station-time">42 s</span></div>
+        <div class="arrow fragment" data-fragment-index="4">&rarr;<span class="transfer">+3 s</span></div>
+        <div class="station fragment" data-fragment-index="4"><span class="station-name">Poste 2</span>Fixer les vis et les plaques<span class="station-time">34 s</span></div>
+        <div class="arrow fragment" data-fragment-index="5">&rarr;<span class="transfer">+2 s</span></div>
+        <div class="station fragment" data-fragment-index="5"><span class="station-name">Poste 3</span>Fixer les vis et les plaques<span class="station-time">37 s</span></div>
+      </div>
+    </section>
+
+    <!-- Video of the assembly, filmed by the group during the TP (media/assemblage.mp4, portrait 576x1024, muted, plays on click) -->
+    <section class="centered">
+      <video class="tp-video" src="media/assemblage.mp4" controls muted playsinline preload="metadata"></video>
+    </section>
+
+    <!-- Section 3 divider: its title morphs (auto-animate) into the title of the next slide -->
+    <section class="centered" data-auto-animate>
+      <h3 class="divider-title" data-id="s3-title">Comparaison et améliorations possibles</h3>
+    </section>
+
+    <!-- Last content slide: proposed improvements (the measure only), each with its cost ("mais") next to it; "Mais" header appears with the first cost -->
+    <section data-auto-animate>
+      <h3 data-id="s3-title">Comparaison et améliorations possibles</h3>
+      <div class="pros-cons">
+        <div class="pc-head"></div><div class="pc-head accent fragment" data-fragment-index="1">Mais</div>
+        <div class="fragment" data-fragment-index="0">Rajouter un poste</div>
+        <div class="fragment pc-con" data-fragment-index="1">Coût d'un employé en plus</div>
+        <div class="fragment" data-fragment-index="2">Tester la vitesse des employés sur 1 étape</div>
+        <div class="fragment pc-con" data-fragment-index="3">Coût de la main-d'œuvre plus élevé</div>
+        <div class="fragment" data-fragment-index="4">Investir dans du matériel : visseuse</div>
+        <div class="fragment pc-con" data-fragment-index="5">Coût de chaque pièce qui augmente &rarr; question de la taille de la série et du nombre de pièces</div>
+        <div class="fragment" data-fragment-index="6">Automatiser l'assemblage</div>
+        <div class="fragment pc-con" data-fragment-index="7">Que pour de grandes séries</div>
+        <div class="fragment" data-fragment-index="8">Rapprocher les postes</div>
+        <div class="fragment pc-con" data-fragment-index="9">Que des gains minimes</div>
+      </div>
+    </section>
+
+    <!-- Closing slide (replaces the Sources and Images stack, at the user's request) -->
+    <section class="centered">
+      <h2>Des questions ?</h2>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+  // Split mode (off by default). List section files here, in order, to load the
+  // slides from sections/ instead of from this file. See references/splitting.md.
+  const SECTIONS = [];
+
+  async function loadSections(files) {
+    const parts = await Promise.all(files.map(async (f) => {
+      const r = await fetch(f, { cache: "no-store" });
+      if (!r.ok) throw new Error(f + ": " + r.status);
+      return r.text();
+    }));
+    document.querySelector(".reveal .slides").innerHTML = parts.join("\n");
+  }
+
+  function startDeck() {
+    Reveal.initialize({
+      plugins: [RevealNotes, RevealMath.KaTeX],   // math is always loaded
+      hash: true,
+      slideNumber: true,
+      center: false,                               // keeps titles at the same height
+      transitionSpeed: "fast",
+      autoPlayMedia: false,
+    });
+
+    // Next-slide cue: lit when no fragment is left and there is a next slide.
+    const cue = document.createElement("div");
+    cue.className = "next-slide-cue";
+    document.querySelector(".reveal").appendChild(cue);
+    const updateCue = () =>
+      cue.classList.toggle("on", !Reveal.availableFragments().next && !Reveal.isLastSlide());
+    ["ready", "slidechanged", "fragmentshown", "fragmenthidden"].forEach((e) => Reveal.on(e, updateCue));
+  }
+
+  if (SECTIONS.length) {
+    loadSections(SECTIONS).then(startDeck).catch((e) => {
+      document.body.innerHTML = '<pre style="color:#f88;padding:2em">Could not load sections: ' + e.message + "</pre>";
+    });
+  } else {
+    startDeck();
+  }
+</script>
+</body>
+</html>
