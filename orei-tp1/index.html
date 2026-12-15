@@ -93,13 +93,14 @@
     /* Hand-assembly times on one line */
     .times { font-size: 0.9em; color: var(--text-secondary); }
 
-    /* Flow shop stations in a row, joined by arrows; time at the bottom of each box */
-    .stations { display: flex; align-items: stretch; gap: 0.3em; margin-top: 1.2em; font-size: 0.6em; }
-    .station { flex: 1; display: flex; flex-direction: column; border: 2px solid var(--text-secondary); border-radius: 0.3em; padding: 0.7em 0.8em; text-align: center; line-height: 1.3; }
-    .station-name { color: var(--text-secondary); margin-bottom: 0.5em; }
-    .station-time { margin-top: auto; padding-top: 0.6em; font-size: 1.5em; font-weight: 600; }
-    .stations .arrow { align-self: center; display: flex; flex-direction: column; align-items: center; font-size: 1.6em; color: var(--muted); }
-    .stations .transfer { font-size: 0.5em; }
+    /* Both methods stacked: name, then 3 stations joined by arrows; time at the bottom of each box */
+    .methods { display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr; column-gap: 0.3em; row-gap: 0.8em; margin-top: 0.6em; font-size: 0.5em; align-items: stretch; }
+    .method-name { align-self: center; font-weight: 600; padding-right: 0.6em; white-space: nowrap; }
+    .station { display: flex; flex-direction: column; border: 2px solid var(--text-secondary); border-radius: 0.3em; padding: 0.6em 0.7em; text-align: center; line-height: 1.3; }
+    .station-name { color: var(--text-secondary); margin-bottom: 0.4em; }
+    .station-time { margin-top: auto; padding-top: 0.5em; font-size: 1.5em; font-weight: 600; }
+    .methods .arrow { align-self: center; display: flex; flex-direction: column; align-items: center; font-size: 1.6em; color: var(--muted); }
+    .methods .transfer { font-size: 0.5em; }
     /* Solutions (left) and their costs (right), row by row */
     .pros-cons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5em; row-gap: 0.8em; font-size: 0.7em; line-height: 1.3; }
     .pros-cons .pc-head { font-weight: 600; }
@@ -145,39 +146,36 @@
       </ul>
     </section>
 
-    <!-- Section 2 divider -->
-    <section class="centered">
-      <h2>Implantation de l'atelier et valeurs mesurées</h2>
+    <!-- Section 2 divider: its title morphs (auto-animate) into the title of the next slide -->
+    <section class="centered" data-auto-animate>
+      <h2 data-id="s2-title">Implantation de l'atelier et valeurs mesurées</h2>
     </section>
 
     <!-- Measured: time for one whole piece by hand, one operator; mean = cycle time -->
-    <section>
-      <h3>Une pièce entière à la main, 1 opérateur</h3>
+    <section data-auto-animate>
+      <h3 data-id="s2-title">Implantation de l'atelier et valeurs mesurées</h3>
+      <p class="fragment">Une pièce entière à la main, 1 opérateur :</p>
       <p class="times fragment">38 s &middot; 54 s &middot; 45 s &middot; 59 s &middot; 62 s &middot; 43 s</p>
       <p class="fragment">&rarr; temps de cycle moyen de <span class="accent">50 s</span></p>
     </section>
 
-    <!-- Méthode 1: 3 stations with their times, transfer times on the arrows (HTML boxes, no image) -->
+    <!-- Méthode 1 and Méthode 2 stacked: one row of 3 stations each, transfer times on the arrows (HTML grid, no image) -->
     <section>
-      <h3>Méthode 1</h3>
-      <div class="stations">
+      <h3>Méthodes 1 et 2</h3>
+      <div class="methods">
+        <div class="method-name fragment" data-fragment-index="0">Méthode 1</div>
         <div class="station fragment" data-fragment-index="0"><span class="station-name">Poste 1</span>Prendre tous les composants, fixer rapidement les premières vis et les plaques<span class="station-time">35 s</span></div>
         <div class="arrow fragment" data-fragment-index="1">&rarr;<span class="transfer">+3 s</span></div>
         <div class="station fragment" data-fragment-index="1"><span class="station-name">Poste 2</span>Finir les vis, fixer les nouvelles et les plaques<span class="station-time">26 s</span></div>
         <div class="arrow fragment" data-fragment-index="2">&rarr;<span class="transfer">+2 s</span></div>
         <div class="station fragment" data-fragment-index="2"><span class="station-name">Poste 3</span>Finir les vis, mettre le boulon<span class="station-time">53 s</span></div>
-      </div>
-    </section>
 
-    <!-- Méthode 2: 3 stations with their times (HTML boxes, no image) -->
-    <section>
-      <h3>Méthode 2</h3>
-      <div class="stations">
-        <div class="station fragment" data-fragment-index="0"><span class="station-name">Poste 1</span>Prendre tous les composants, boulon<span class="station-time">42 s</span></div>
-        <div class="arrow fragment" data-fragment-index="1">&rarr;</div>
-        <div class="station fragment" data-fragment-index="1"><span class="station-name">Poste 2</span>Fixer les vis et les plaques<span class="station-time">34 s</span></div>
-        <div class="arrow fragment" data-fragment-index="2">&rarr;</div>
-        <div class="station fragment" data-fragment-index="2"><span class="station-name">Poste 3</span>Fixer les vis et les plaques<span class="station-time">37 s</span></div>
+        <div class="method-name fragment" data-fragment-index="3">Méthode 2</div>
+        <div class="station fragment" data-fragment-index="3"><span class="station-name">Poste 1</span>Prendre tous les composants, boulon<span class="station-time">42 s</span></div>
+        <div class="arrow fragment" data-fragment-index="4">&rarr;</div>
+        <div class="station fragment" data-fragment-index="4"><span class="station-name">Poste 2</span>Fixer les vis et les plaques<span class="station-time">34 s</span></div>
+        <div class="arrow fragment" data-fragment-index="5">&rarr;</div>
+        <div class="station fragment" data-fragment-index="5"><span class="station-name">Poste 3</span>Fixer les vis et les plaques<span class="station-time">37 s</span></div>
       </div>
     </section>
 
@@ -186,14 +184,14 @@
       <video class="tp-video" src="media/assemblage.mp4" controls muted playsinline preload="metadata"></video>
     </section>
 
-    <!-- Section 3 divider -->
-    <section class="centered">
-      <h2>Comparaison et améliorations possibles</h2>
+    <!-- Section 3 divider: its title morphs (auto-animate) into the title of the next slide -->
+    <section class="centered" data-auto-animate>
+      <h2 data-id="s3-title">Comparaison et améliorations possibles</h2>
     </section>
 
     <!-- Last content slide: proposed improvements, each with its cost ("mais") next to it -->
-    <section>
-      <h3>Améliorations proposées</h3>
+    <section data-auto-animate>
+      <h3 data-id="s3-title">Comparaison et améliorations possibles</h3>
       <div class="pros-cons">
         <div class="pc-head"></div><div class="pc-head accent">Mais</div>
         <div class="fragment" data-fragment-index="0">Rajouter un poste pour diminuer le temps de cycle</div>
